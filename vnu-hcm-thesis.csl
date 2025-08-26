@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>VNU-HCM Thesis Reference Style</title>
+    <id>http://www.zotero.org/styles/vnu-hcm-thesis</id>
+    <link href="http://www.zotero.org/styles/vnu-hcm-thesis" rel="self"/>
+    <author>
+      <name>Custom by ChatGPT</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="generic-base"/>
+    <updated>2025-08-26T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- Trích dẫn trong văn bản: [1], [2] -->
+  <citation collapse="citation-number">
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- Danh mục tài liệu tham khảo -->
+  <bibliography et-al-min="3" et-al-use-first="1" entry-spacing="0" line-spacing="2" second-field-align="flush">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout suffix=".">
+      <!-- Sách -->
+      <choose>
+        <if type="book">
+          <group delimiter=". ">
+            <names variable="author">
+              <name form="long" and="text" delimiter=", ">
+                <name-part name="family" text-case="capitalize-first"/>
+                <name-part name="given"/>
+              </name>
+              <et-al term="et-al"/>
+            </names>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+            </group>
+          </group>
+        </if>
+
+        <!-- Bài báo khoa học -->
+        <else-if type="article-journal paper-conference">
+          <group delimiter=". ">
+            <names variable="author">
+              <name form="long" and="text" delimiter=", ">
+                <name-part name="family" text-case="capitalize-first"/>
+                <name-part name="given"/>
+              </name>
+              <et-al term="et-al"/>
+            </names>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <text variable="volume"/>
+              <text variable="issue"/>
+              <text variable="page"/>
+            </group>
+            <text variable="DOI" prefix="doi:"/>
+          </group>
+        </else-if>
+
+        <!-- Website -->
+        <else-if type="webpage">
+          <group delimiter=". ">
+            <names variable="author">
+              <name form="long" and="text" delimiter=", ">
+                <name-part name="family" text-case="capitalize-first"/>
+                <name-part name="given"/>
+              </name>
+              <et-al term="et-al"/>
+            </names>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="title"/>
+            <text variable="container-title"/>
+            <text variable="URL" prefix="&lt;" suffix="&gt;"/>
+            <date variable="accessed" prefix="truy cập ngày ">
+              <date-part name="day"/>/<date-part name="month"/>/<date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
